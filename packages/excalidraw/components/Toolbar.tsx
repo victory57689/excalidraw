@@ -228,6 +228,7 @@ export const Toolbar = ({
   onPenModeToggle,
   onLockToggle,
   heading,
+  renderToolbarEnd,
 }: {
   app: AppClassProperties;
   appState: UIAppState;
@@ -236,6 +237,7 @@ export const Toolbar = ({
   onPenModeToggle: AppClassProperties["togglePenMode"];
   onLockToggle: () => void;
   heading: React.ReactNode;
+  renderToolbarEnd?: AppProps["renderToolbarEnd"];
 }) => {
   const editorInterface = useEditorInterface();
   const isCompactStylesPanel = useStylesPanelMode() === "compact";
@@ -320,6 +322,8 @@ export const Toolbar = ({
           setAppState={setAppState}
           UIOptions={UIOptions}
         />
+
+        {renderToolbarEnd?.()}
       </Stack.Row>
     </Island>
   );

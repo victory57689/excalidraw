@@ -996,6 +996,8 @@ export interface ExcalidrawProps {
     isMobile: boolean,
     appState: UIAppState,
   ) => JSX.Element | null;
+  /** rendered at the end of the main (desktop/tablet) toolbar row */
+  renderToolbarEnd?: () => JSX.Element | null;
   langCode?: Language["code"];
   viewModeEnabled?: boolean;
   /**

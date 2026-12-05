@@ -95,6 +95,7 @@ interface LayerUIProps {
   langCode: Language["code"];
   renderTopLeftUI?: ExcalidrawProps["renderTopLeftUI"];
   renderTopRightUI?: ExcalidrawProps["renderTopRightUI"];
+  renderToolbarEnd?: ExcalidrawProps["renderToolbarEnd"];
   renderCustomStats?: ExcalidrawProps["renderCustomStats"];
   UIOptions: AppProps["UIOptions"];
   onExportImage: AppClassProperties["onExportImage"];
@@ -163,6 +164,7 @@ const LayerUI = ({
   showExitZenModeBtn,
   renderTopLeftUI,
   renderTopRightUI,
+  renderToolbarEnd,
   renderCustomStats,
   UIOptions,
   onExportImage,
@@ -391,6 +393,7 @@ const LayerUI = ({
                           onPenModeToggle={onPenModeToggle}
                           onLockToggle={onLockToggle}
                           heading={heading}
+                          renderToolbarEnd={renderToolbarEnd}
                         />
                         {isCollaborating && (
                           <Island

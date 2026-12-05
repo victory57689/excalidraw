@@ -109,6 +109,7 @@ import {
 } from "./components/ExportToExcalidrawPlus";
 import { TopErrorBoundary } from "./components/TopErrorBoundary";
 import { VsCodePanel, VsCodeToggleButton } from "./components/VsCodePanel";
+import { VsCodeToolbarButton } from "./components/VsCodeToolbarButton";
 
 import {
   exportToBackend,
@@ -1010,6 +1011,12 @@ const ExcalidrawWrapper = () => {
         autoFocus={true}
         theme={editorTheme}
         onThemeChange={setAppTheme}
+        renderToolbarEnd={() => (
+          <VsCodeToolbarButton
+            isOpen={isVsCodePanelOpen}
+            onToggle={() => setIsVsCodePanelOpen((isOpen) => !isOpen)}
+          />
+        )}
         renderTopRightUI={(isMobile) => {
           if (isMobile) {
             return null;
