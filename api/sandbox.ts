@@ -17,6 +17,40 @@ const PORT = 8080;
 const START_DEADLINE_MS = 45_000;
 const HEALTHZ_DEADLINE_MS = 30_000;
 
+/**
+ * iframe 嵌入白名单: 只允许这些域名(及其子域)的预览链接下发给前端嵌入,
+ * 防止 OpenLabs 返回异常地址时把任意站点嵌进白板。
+ * 可用 SANDBOX_PREVIEW_ALLOWED_HOSTS 覆盖(逗号分隔的域名后缀)。
+ */
+const DEFAULT_ALLOWED_PREVIEW_HOSTS = ["daytonaproxy01.net"];
+
+const allowedPreviewHosts = (): string[] => {
+  const fromEnv = process.env.SANDBOX_PREVIEW_ALLOWED_HOSTS;
+  if (!fromEnv?.trim()) {
+    return DEFAULT_ALLOWED_PREVIEW_HOSTS;
+  }
+  return fromEnv
+    .split(",")
+    .map((host) => host.trim().toLowerCase())
+    .filter(Boolean);
+};
+
+const isAllowedPreviewUrl = (rawUrl: string): boolean => {
+  let url: URL;
+  try {
+    url = new URL(rawUrl);
+  } catch {
+    return false;
+  }
+  if (url.protocol !== "https:") {
+    return false;
+  }
+  const host = url.hostname.toLowerCase();
+  return allowedPreviewHosts().some(
+    (suffix) => host === suffix || host.endsWith(`.${suffix}`),
+  );
+};
+
 type SandboxInfo = { state: string };
 type ExecResult = { exitCode: number | null; result?: string };
 type PreviewLink = { url: string; port: number; expiresAt: string };
@@ -171,6 +205,13 @@ export default async function handler(_req: Req, res: Res) {
       method: "POST",
       body: { port: PORT },
     });
+    if (!isAllowedPreviewUrl(link.url)) {
+      throw new ApiError(
+        502,
+        "unexpected_preview_host",
+        "沙箱预览链接域名不在嵌入白名单内, 已拒绝下发",
+      );
+    }
     return res.status(200).json({ url: link.url, expiresAt: link.expiresAt });
   } catch (error) {
     if (error instanceof ApiError) {

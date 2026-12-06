@@ -17,6 +17,34 @@ import "./VsCodePanel.scss";
 // .env.development.local to point at an already-running sandbox directly.
 const SANDBOX_API = "/api/sandbox";
 
+// iframe 嵌入白名单: 只嵌入这些域名(及其子域)的预览链接, 与 api/sandbox.ts
+// 的 SANDBOX_PREVIEW_ALLOWED_HOSTS 对应; 本地可用
+// VITE_SANDBOX_ALLOWED_HOSTS 覆盖(逗号分隔的域名后缀)。
+const DEFAULT_ALLOWED_PREVIEW_HOSTS = ["daytonaproxy01.net"];
+
+const isAllowedPreviewUrl = (rawUrl: string): boolean => {
+  let url: URL;
+  try {
+    url = new URL(rawUrl);
+  } catch {
+    return false;
+  }
+  if (url.protocol !== "https:") {
+    return false;
+  }
+  const fromEnv = import.meta.env.VITE_SANDBOX_ALLOWED_HOSTS as
+    | string
+    | undefined;
+  const hosts = fromEnv?.trim()
+    ? fromEnv
+        .split(",")
+        .map((host) => host.trim().toLowerCase())
+        .filter(Boolean)
+    : DEFAULT_ALLOWED_PREVIEW_HOSTS;
+  const host = url.hostname.toLowerCase();
+  return hosts.some((suffix) => host === suffix || host.endsWith(`.${suffix}`));
+};
+
 const MIN_PANEL_WIDTH = 320;
 const DEFAULT_PANEL_WIDTH = 520;
 const INSTALLING_RETRY_DELAY_MS = 20_000;
@@ -75,6 +103,11 @@ export const VsCodePanel = ({
 
     const devUrl = import.meta.env.VITE_SANDBOX_PREVIEW_URL;
     if (devUrl) {
+      if (!isAllowedPreviewUrl(devUrl)) {
+        setStatus("error");
+        setStatusText("VITE_SANDBOX_PREVIEW_URL 的域名不在嵌入白名单内");
+        return;
+      }
       setPreviewUrl(devUrl);
       setStatus("ready");
       return;
@@ -99,6 +132,9 @@ export const VsCodePanel = ({
           return;
         }
         if (res.ok && data.url) {
+          if (!isAllowedPreviewUrl(data.url)) {
+            throw new Error("沙箱预览链接域名不在嵌入白名单内, 已阻止嵌入");
+          }
           setPreviewUrl(data.url);
           setStatus("ready");
           return;
@@ -224,6 +260,7 @@ export const VsCodePanel = ({
           className="vscode-panel__iframe"
           src={previewUrl}
           title="VS Code Sandbox"
+          sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-modals allow-popups allow-popups-to-escape-sandbox"
           allow="cross-origin-isolated; clipboard-write"
         />
       ) : (
