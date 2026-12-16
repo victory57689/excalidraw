@@ -55,6 +55,8 @@ type SandboxInfo = { state: string };
 type ExecResult = { exitCode: number | null; result?: string };
 type PreviewLink = { url: string; port: number; expiresAt: string };
 
+export type { SandboxInfo, ExecResult, PreviewLink };
+
 type Req = { method?: string };
 type Res = {
   setHeader(name: string, value: string): void;
@@ -225,3 +227,14 @@ export default async function handler(_req: Req, res: Res) {
     });
   }
 }
+
+export {
+  PORT as SANDBOX_PORT,
+  ApiError as SandboxApiError,
+  callApi as callSandboxApi,
+  exec as execSandbox,
+  ensureCodeServer,
+  isAllowedPreviewUrl,
+  sleep,
+  waitStarted,
+};
