@@ -406,11 +406,11 @@ export default async function handler(req: Req, res: Res): Promise<void> {
     });
   }
 
-  const mcpKey = process.env.MCP_KEY ?? process.env.MCP_SERVER_KEY;
+  const mcpKey = process.env.MCP_SERVER_KEY ?? process.env.MCP_KEY;
   if (!mcpKey) {
     return res.status(500).json({
       error: "not_configured",
-      message: "服务端未配置 MCP_KEY（或兼容的 MCP_SERVER_KEY）",
+      message: "服务端未配置 MCP_SERVER_KEY（或兼容的 MCP_KEY）",
     });
   }
 

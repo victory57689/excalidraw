@@ -66,7 +66,7 @@ const verifyKey = async (
   _req: Request,
   bearerToken?: string,
 ): Promise<AuthInfo | undefined> => {
-  const expected = process.env.MCP_KEY ?? process.env.MCP_SERVER_KEY;
+  const expected = process.env.MCP_SERVER_KEY ?? process.env.MCP_KEY;
   if (!expected || !bearerToken || !safeEqual(bearerToken, expected)) {
     return undefined;
   }
