@@ -68,6 +68,10 @@
     {
       "source": "/excalidraw-plus-export",
       "destination": "/index.html"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
     }
   ],
   "framework": null,
