@@ -3,7 +3,7 @@ import {
   isBoardStoreConfigured,
   normalizeBoardId,
   readBoard,
-} from "./_lib/board";
+} from "./_lib/board.js";
 
 export const maxDuration = 15;
 

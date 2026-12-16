@@ -16,7 +16,7 @@ import {
   layoutBoard,
   readBoard,
   writeBoardItems,
-} from "./_lib/board";
+} from "./_lib/board.js";
 import {
   SANDBOX_PORT,
   SandboxApiError,
@@ -26,14 +26,14 @@ import {
   isAllowedPreviewUrl,
   sleep,
   waitStarted,
-} from "./sandbox";
+} from "./sandbox.js";
 
 import type {
   AuthInfo,
   CallToolResult,
   ServerContext,
 } from "@modelcontextprotocol/server";
-import type { PreviewLink, SandboxInfo } from "./sandbox";
+import type { PreviewLink, SandboxInfo } from "./sandbox.js";
 
 export const maxDuration = 60;
 
