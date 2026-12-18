@@ -108,6 +108,10 @@ import {
   exportToExcalidrawPlus,
 } from "./components/ExportToExcalidrawPlus";
 import { TopErrorBoundary } from "./components/TopErrorBoundary";
+import {
+  BoardChatPanel,
+  BoardChatToggleButton,
+} from "./components/BoardChatPanel";
 import { VsCodePanel, VsCodeToggleButton } from "./components/VsCodePanel";
 import { VsCodeToolbarButton } from "./components/VsCodeToolbarButton";
 
@@ -455,6 +459,9 @@ const ExcalidrawWrapper = () => {
 
   const [, forceRefresh] = useState(false);
   const [isVsCodePanelOpen, setIsVsCodePanelOpen] = useState(false);
+  const [isBoardChatOpen, setIsBoardChatOpen] = useState(false);
+  const [isSceneReady, setIsSceneReady] = useState(false);
+  const sceneReadyRef = useRef(false);
 
   useEffect(() => {
     if (isDevEnv()) {
@@ -728,6 +735,12 @@ const ExcalidrawWrapper = () => {
     appState: AppState,
     files: BinaryFiles,
   ) => {
+    // 首次 onChange 之后才允许轮询调用 updateScene，避免被初始场景覆盖
+    if (!sceneReadyRef.current) {
+      sceneReadyRef.current = true;
+      setIsSceneReady(true);
+    }
+
     if (collabAPI?.isCollaborating()) {
       collabAPI.syncElements(elements);
     }
@@ -1024,6 +1037,10 @@ const ExcalidrawWrapper = () => {
 
           return (
             <div className="excalidraw-ui-top-right">
+              <BoardChatToggleButton
+                isOpen={isBoardChatOpen}
+                onToggle={() => setIsBoardChatOpen((isOpen) => !isOpen)}
+              />
               <VsCodeToggleButton
                 isOpen={isVsCodePanelOpen}
                 onToggle={() => setIsVsCodePanelOpen((isOpen) => !isOpen)}
@@ -1099,6 +1116,12 @@ const ExcalidrawWrapper = () => {
         <VsCodePanel
           isOpen={isVsCodePanelOpen}
           onClose={() => setIsVsCodePanelOpen(false)}
+        />
+        <BoardChatPanel
+          isOpen={isBoardChatOpen}
+          onClose={() => setIsBoardChatOpen(false)}
+          excalidrawAPI={excalidrawAPI}
+          isSceneReady={isSceneReady}
         />
         {excalidrawAPI && <AIComponents excalidrawAPI={excalidrawAPI} />}
 

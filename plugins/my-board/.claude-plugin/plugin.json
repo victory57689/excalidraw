@@ -1,0 +1,20 @@
+{
+  "name": "my-board",
+  "description": "Excalidraw 白板 MCP 客户端：board_* 写板书与排版，code_* 在云端 VS Code 里写代码、跑代码",
+  "version": "1.0.0",
+  "author": {
+    "name": "peter"
+  },
+  "userConfig": {
+    "mcp_url": {
+      "description": "白板 MCP 入口地址",
+      "type": "string",
+      "default": "https://peter.builder.openlabs.live/api/mcp"
+    },
+    "api_key": {
+      "description": "MCP Bearer 密钥（向白板主人索取）",
+      "type": "string",
+      "sensitive": true
+    }
+  }
+}
