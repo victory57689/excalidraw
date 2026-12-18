@@ -1,0 +1,14 @@
+{
+  "name": "openlabs-board-market",
+  "owner": {
+    "name": "peter"
+  },
+  "plugins": [
+    {
+      "name": "my-board",
+      "source": "./plugins/my-board",
+      "description": "连接 Excalidraw 白板 MCP：写板书、排版、写代码、跑代码（OpenLabs 沙箱）",
+      "version": "1.0.0"
+    }
+  ]
+}
