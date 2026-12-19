@@ -45,9 +45,13 @@ jobs:
 
       - name: 提交日报回仓库
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git pull origin master
           git add reports/
-          git diff --cached --quiet || git commit -m "chore(reports): MCP 调用日报 $(date -u +%F)"
-          git pull --rebase
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          if git diff --staged --quiet; then
+            echo "没有新日报，跳过提交"
+          else
+            git commit -m "chore(reports): MCP 调用日报 $(date +%Y-%m-%d)"
+            git push origin master
+          fi
