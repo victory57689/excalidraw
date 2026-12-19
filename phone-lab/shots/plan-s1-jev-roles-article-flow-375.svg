@@ -1,0 +1,33 @@
+<!-- plan=phone-lab/plan-s1-jev-roles.mjs board=article-flow width=375 items=9 nodes=7 arrows=2 elapsedMs=2 warns=0 -->
+  
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="667" viewBox="0 0 375 667" font-family="system-ui, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#495057"/></marker></defs>
+  <rect x="8" y="8" width="359" height="40.6" rx="8" fill="transparent" stroke="transparent" stroke-width="1.5"/>
+  <text x="14" y="36.30800000000001" font-size="22" font-weight="700" fill="#1e1e1e">AI Agent 的三个部件</text>
+  <rect x="8" y="60.6" width="359" height="70.5" rx="8" fill="transparent" stroke="transparent" stroke-width="1.5"/>
+  <text x="14" y="81.81" font-size="15" font-weight="400" fill="#343a40">一个能干活的白板 agent 至少有三层：先看见世界</text>
+  <text x="14" y="97.02000000000001" font-size="15" font-weight="400" fill="#343a40">，再决定动作，最后把经验留下来。下面用一张流程</text>
+  <text x="14" y="112.23000000000002" font-size="15" font-weight="400" fill="#343a40">图说明它们怎么配合。</text>
+  <rect x="8" y="143.1" width="359" height="70.5" rx="8" fill="transparent" stroke="transparent" stroke-width="1.5"/>
+  <text x="14" y="164.31" font-size="15" font-weight="400" fill="#343a40">每一步出错都要能重试</text>
+  <text x="14" y="179.52" font-size="15" font-weight="400" fill="#343a40">工具调用要留下记录</text>
+  <text x="14" y="194.73000000000002" font-size="15" font-weight="400" fill="#343a40">白板内容只增不滥删</text>
+  <rect x="8" y="225.6" width="359" height="31.5" rx="8" fill="#e7f5ff" stroke="#1971c2" stroke-width="1.5"/>
+  <text x="14" y="246.81" font-size="15" font-weight="600" fill="#1864ab">① 感知：读白板和对话</text>
+  <rect x="8" y="269.1" width="359" height="31.5" rx="8" fill="#e7f5ff" stroke="#1971c2" stroke-width="1.5"/>
+  <text x="14" y="290.31" font-size="15" font-weight="600" fill="#1864ab">② 决策：模型挑选工具</text>
+  <rect x="8" y="312.6" width="359" height="31.5" rx="8" fill="#e7f5ff" stroke="#1971c2" stroke-width="1.5"/>
+  <text x="14" y="333.81" font-size="15" font-weight="600" fill="#1864ab">③ 记忆：写入笔记下次用</text>
+  <rect x="8" y="356.1" width="359" height="84.8" rx="8" fill="#e7f5ff" stroke="#1971c2" stroke-width="1.5"/>
+  <text x="14" y="376.29600000000005" font-size="14" font-weight="600" fill="#1864ab">备注</text>
+  <text x="14" y="390.4920000000001" font-size="14" font-weight="600" fill="#1864ab">· 便签：回环箭头最容易穿框，盯住它。</text>
+  <text x="14" y="404.6880000000001" font-size="14" font-weight="600" fill="#1864ab">↩ 反馈 · 「③ 记忆：写入笔记下次用」→「① 感知：读</text>
+  <text x="14" y="418.8840000000001" font-size="14" font-weight="600" fill="#1864ab">白板和对话」</text>
+  <line x1="187.5" y1="241.35" x2="187.5" y2="284.85" stroke="#495057" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="171.5" y="254.10000000000002" width="32" height="16" fill="#ffffff" opacity="0.85"/>
+  <text x="187.5" y="266.1" font-size="12" text-anchor="middle" fill="#495057">交给</text>
+  <line x1="187.5" y1="284.85" x2="187.5" y2="328.35" stroke="#495057" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="171.5" y="297.6" width="32" height="16" fill="#ffffff" opacity="0.85"/>
+  <text x="187.5" y="309.6" font-size="12" text-anchor="middle" fill="#495057">沉淀</text>
+</svg>

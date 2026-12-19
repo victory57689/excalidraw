@@ -1,0 +1,17 @@
+{
+  "name": "code-walkthrough",
+  "title": "一段代码讲解（primes.py 分步剖析，代码→输出）",
+  "items": [
+    { "id": "h1", "type": "heading", "text": "primes.py 讲解" },
+    { "id": "c1", "type": "code", "text": "def primes(n):\n    sieve = [True] * (n + 1)\n    out = []\n    for p in range(2, n + 1):\n        if sieve[p]:\n            out.append(p)\n            for q in range(p*p, n+1, p):\n                sieve[q] = False\n    return out" },
+    { "id": "s1", "type": "text", "text": "第一步：先开一个布尔表，True 表示「可能是素数」。" },
+    { "id": "s2", "type": "text", "text": "第二步：从小到大扫，命中素数就把它的倍数全部划掉。" },
+    { "id": "s3", "type": "text", "text": "第三步：剩下的 True 下标就是答案，返回即可。" },
+    { "id": "b1", "type": "box", "text": "复杂度：O(n log log n)" },
+    { "id": "o1", "type": "code", "text": "primes(30)\n[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]" },
+    { "id": "a1", "type": "arrow", "from": "s1", "to": "c1", "label": "对应" },
+    { "id": "a2", "type": "arrow", "from": "s2", "to": "c1" },
+    { "id": "a3", "type": "arrow", "from": "c1", "to": "o1", "label": "运行" },
+    { "id": "a4", "type": "arrow", "from": "b1", "to": "c1" }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "brainstorm",
+  "title": "一次头脑风暴（白板 MCP 的六个点子，并列为主）",
+  "items": [
+    { "id": "h1", "type": "heading", "text": "白板 MCP 还能做什么" },
+    { "id": "p1", "type": "box", "text": "点子：插件市场发布" },
+    { "id": "p2", "type": "box", "text": "点子：手机端排版" },
+    { "id": "p3", "type": "box", "text": "点子：夜间日报 routine" },
+    { "id": "p4", "type": "box", "text": "点子：双人字体流水线" },
+    { "id": "p5", "type": "box", "text": "点子：hooks 拦忙时" },
+    { "id": "p6", "type": "box", "text": "点子：让模型自己画流程图" },
+    { "id": "n1", "type": "note", "text": "优先级先看依赖：MCP 稳定 > 发布 > 花活" },
+    { "id": "n2", "type": "note", "text": "每个点子都要能 10 分钟 demo" },
+    { "id": "g1", "type": "box", "text": "本周就做：排版 + 日报" },
+    { "id": "a1", "type": "arrow", "from": "p2", "to": "g1" },
+    { "id": "a2", "type": "arrow", "from": "p3", "to": "g1" }
+  ]
+}

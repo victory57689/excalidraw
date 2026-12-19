@@ -1,0 +1,16 @@
+{
+  "name": "article-flow",
+  "title": "一篇带流程图的文章（Agent 三部件讲解，含回环箭头）",
+  "items": [
+    { "id": "h1", "type": "heading", "text": "AI Agent 的三个部件" },
+    { "id": "intro", "type": "text", "text": "一个能干活的白板 agent 至少有三层：先看见世界，再决定动作，最后把经验留下来。下面用一张流程图说明它们怎么配合。" },
+    { "id": "b1", "type": "box", "text": "感知：读白板和对话" },
+    { "id": "b2", "type": "box", "text": "决策：模型挑选工具" },
+    { "id": "b3", "type": "box", "text": "记忆：写入笔记下次用" },
+    { "id": "a1", "type": "arrow", "from": "b1", "to": "b2", "label": "交给" },
+    { "id": "a2", "type": "arrow", "from": "b2", "to": "b3", "label": "沉淀" },
+    { "id": "a3", "type": "arrow", "from": "b3", "to": "b1", "label": "反馈" },
+    { "id": "pts", "type": "list", "text": "每一步出错都要能重试\n工具调用要留下记录\n白板内容只增不滥删" },
+    { "id": "n1", "type": "note", "text": "便签：回环箭头最容易穿框，盯住它。" }
+  ]
+}

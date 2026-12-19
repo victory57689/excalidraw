@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>S3 阅读页 · 375px 手机排版</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f1f3f5; font-family: system-ui, "PingFang SC", sans-serif; }
+  main { max-width: 375px; margin: 0 auto; padding: 12px 8px 32px; }
+  h1 { font-size: 18px; margin: 12px 4px; color: #212529; }
+  section { margin-bottom: 28px; }
+  section h2 { font-size: 13px; color: #868e96; margin: 18px 4px 8px; font-weight: 600; }
+  .card { background: #fff; border: 1px solid #dee2e6; border-radius: 10px;
+          padding: 10px 12px; margin: 6px 0; font-size: 15px; line-height: 1.55;
+          color: #343a40; white-space: pre-wrap; word-break: break-word; }
+  .card.title { font-size: 21px; font-weight: 700; color: #1e1e1e; border: none; background: transparent; padding-bottom: 2px; }
+  .card.step { border-left: 4px solid #4dabf7; }
+  .card.hl { background: #e7f5ff; border-color: #74c0fc; font-weight: 600; color: #1864ab; }
+  .card.code { font-family: ui-monospace, Consolas, monospace; font-size: 13px;
+               background: #f8f9fa; border-color: #adb5bd; }
+  .card.aside { background: #fff3bf; border-color: #f08c00; font-size: 14px; color: #5f3dc4; }
+</style>
+</head>
+<body>
+  <main>
+    <h1>S3 阅读页（375px）</h1>
+    <section>
+      <h2>一篇带流程图的文章（Agent 三部件讲解，含回环箭头）</h2>
+      <div class="card title">AI Agent 的三个部件</div>
+      <div class="card card">一个能干活的白板 agent 至少有三层：先看见世界，再决定动作，最后把经验留下来。下面用一张流程图说明它们怎么配合。</div>
+      <div class="card hl">感知：读白板和对话
+⤳ 反馈 · 来自「记忆：写入笔记下次用」</div>
+      <div class="card hl">决策：模型挑选工具
+⤳ 交给 · 来自「感知：读白板和对话」</div>
+      <div class="card hl">记忆：写入笔记下次用
+⤳ 沉淀 · 来自「决策：模型挑选工具」</div>
+      <div class="card card">每一步出错都要能重试
+工具调用要留下记录
+白板内容只增不滥删</div>
+      <div class="card aside">备注
+· 便签：回环箭头最容易穿框，盯住它。</div>
+    </section>
+    <section>
+      <h2>一段代码讲解（primes.py 分步剖析，代码→输出）</h2>
+      <div class="card title">primes.py 讲解</div>
+      <div class="card code">def primes(n):
+    sieve = [True] * (n + 1)
+    out = []
+    for p in range(2, n + 1):
+        if sieve[p]:
+            out.append(p)
+            for q in range(p*p, n+1, p):
+                sieve[q] = False
+    return out
+⤳ 对应 · 来自「第一步：先开一个布尔表，True…」
+⤳ 来自「第二步：从小到大扫，命中素数就把…」
+⤳ 来自「复杂度：O(n log log …」</div>
+      <div class="card step">1. 先开一个布尔表，True 表示「可能是素数」。</div>
+      <div class="card step">2. 从小到大扫，命中素数就把它的倍数全部划掉。</div>
+      <div class="card step">3. 剩下的 True 下标就是答案，返回即可。</div>
+      <div class="card hl">复杂度：O(n log log n)</div>
+      <div class="card code">primes(30)
+[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
+⤳ 运行 · 来自「def primes(n): s…」</div>
+    </section>
+    <section>
+      <h2>一次头脑风暴（白板 MCP 的六个点子，并列为主）</h2>
+      <div class="card title">白板 MCP 还能做什么</div>
+      <div class="card hl">点子：插件市场发布</div>
+      <div class="card hl">点子：手机端排版</div>
+      <div class="card hl">点子：夜间日报 routine</div>
+      <div class="card hl">点子：双人字体流水线</div>
+      <div class="card hl">点子：hooks 拦忙时</div>
+      <div class="card hl">点子：让模型自己画流程图</div>
+      <div class="card hl">本周就做：排版 + 日报
+⤳ 来自「点子：手机端排版」
+⤳ 来自「点子：夜间日报 routine」</div>
+      <div class="card aside">备注
+· 优先级先看依赖：MCP 稳定 &gt; 发布 &gt; 花活
+· 每个点子都要能 10 分钟 demo</div>
+    </section>
+  </main>
+</body>
+</html>

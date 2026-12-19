@@ -1,0 +1,33 @@
+<!-- plan=phone-lab/plan-s3-reading-page.mjs board=code-walkthrough width=375 items=7 nodes=7 arrows=0 elapsedMs=1 warns=0 -->
+  
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="667" viewBox="0 0 375 667" font-family="system-ui, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#495057"/></marker></defs>
+  <rect x="8" y="8" width="359" height="43.3" rx="8" fill="transparent" stroke="transparent" stroke-width="1.5"/>
+  <text x="14" y="37.294" font-size="21" font-weight="700" fill="#1e1e1e">primes.py 讲解</text>
+  <rect x="8" y="57.3" width="359" height="218.8" rx="8" fill="#f1f3f5" stroke="#adb5bd" stroke-width="1.5"/>
+  <text x="14" y="78.482" font-size="13" font-weight="400" font-family="monospace" fill="#212529">def primes(n):</text>
+  <text x="14" y="91.664" font-size="13" font-weight="400" font-family="monospace" fill="#212529">    sieve = [True] * (n + 1)</text>
+  <text x="14" y="104.846" font-size="13" font-weight="400" font-family="monospace" fill="#212529">    out = []</text>
+  <text x="14" y="118.028" font-size="13" font-weight="400" font-family="monospace" fill="#212529">    for p in range(2, n + 1):</text>
+  <text x="14" y="131.21" font-size="13" font-weight="400" font-family="monospace" fill="#212529">        if sieve[p]:</text>
+  <text x="14" y="144.392" font-size="13" font-weight="400" font-family="monospace" fill="#212529">            out.append(p)</text>
+  <text x="14" y="157.574" font-size="13" font-weight="400" font-family="monospace" fill="#212529">            for q in range(p*p, n+1, p):</text>
+  <text x="14" y="170.75600000000003" font-size="13" font-weight="400" font-family="monospace" fill="#212529">                sieve[q] = False</text>
+  <text x="14" y="183.93800000000005" font-size="13" font-weight="400" font-family="monospace" fill="#212529">    return out</text>
+  <text x="14" y="197.12000000000006" font-size="13" font-weight="400" font-family="monospace" fill="#212529">⤳ 对应 · 来自「第一步：先开一个布尔表，True…」</text>
+  <text x="14" y="210.30200000000008" font-size="13" font-weight="400" font-family="monospace" fill="#212529">⤳ 来自「第二步：从小到大扫，命中素数就把…」</text>
+  <text x="14" y="223.4840000000001" font-size="13" font-weight="400" font-family="monospace" fill="#212529">⤳ 来自「复杂度：O(n log log …」</text>
+  <rect x="8" y="282.1" width="359" height="35.5" rx="8" fill="transparent" stroke="transparent" stroke-width="1.5"/>
+  <text x="14" y="305.31" font-size="15" font-weight="400" fill="#343a40">1. 先开一个布尔表，True 表示「可能是素数」。</text>
+  <rect x="8" y="323.6" width="359" height="35.5" rx="8" fill="transparent" stroke="transparent" stroke-width="1.5"/>
+  <text x="14" y="346.81" font-size="15" font-weight="400" fill="#343a40">2. 从小到大扫，命中素数就把它的倍数全部划掉。</text>
+  <rect x="8" y="365.1" width="359" height="35.5" rx="8" fill="transparent" stroke="transparent" stroke-width="1.5"/>
+  <text x="14" y="388.31" font-size="15" font-weight="400" fill="#343a40">3. 剩下的 True 下标就是答案，返回即可。</text>
+  <rect x="8" y="406.6" width="359" height="35.5" rx="8" fill="#e7f5ff" stroke="#1971c2" stroke-width="1.5"/>
+  <text x="14" y="429.81" font-size="15" font-weight="600" fill="#1864ab">复杂度：O(n log log n)</text>
+  <rect x="8" y="448.1" width="359" height="66.7" rx="8" fill="#f1f3f5" stroke="#adb5bd" stroke-width="1.5"/>
+  <text x="14" y="469.28200000000004" font-size="13" font-weight="400" font-family="monospace" fill="#212529">primes(30)</text>
+  <text x="14" y="482.46400000000006" font-size="13" font-weight="400" font-family="monospace" fill="#212529">[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]</text>
+  <text x="14" y="495.6460000000001" font-size="13" font-weight="400" font-family="monospace" fill="#212529">⤳ 运行 · 来自「def primes(n): s…」</text>
+</svg>

@@ -1,0 +1,39 @@
+<!-- plan=phone-lab/plan-s4-llm-order.mjs board=code-walkthrough width=375 items=10 nodes=8 arrows=2 elapsedMs=3 warns=0 -->
+  
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="667" viewBox="0 0 375 667" font-family="system-ui, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#495057"/></marker></defs>
+  <rect x="8" y="8" width="359" height="40.6" rx="8" fill="transparent" stroke="transparent" stroke-width="1.5"/>
+  <text x="14" y="36.30800000000001" font-size="22" font-weight="700" fill="#1e1e1e">primes.py 讲解</text>
+  <rect x="8" y="60.6" width="359" height="31.5" rx="8" fill="transparent" stroke="transparent" stroke-width="1.5"/>
+  <text x="14" y="81.81" font-size="15" font-weight="400" fill="#343a40">先开一个布尔表，True 表示「可能是素数」。</text>
+  <rect x="8" y="104.1" width="359" height="31.5" rx="8" fill="transparent" stroke="transparent" stroke-width="1.5"/>
+  <text x="14" y="125.31" font-size="15" font-weight="400" fill="#343a40">从小到大扫，命中素数就把它的倍数全部划掉。</text>
+  <rect x="8" y="147.6" width="359" height="31.5" rx="8" fill="transparent" stroke="transparent" stroke-width="1.5"/>
+  <text x="14" y="168.81" font-size="15" font-weight="400" fill="#343a40">剩下的 True 下标就是答案，返回即可。</text>
+  <rect x="8" y="191.1" width="359" height="31.5" rx="8" fill="#e7f5ff" stroke="#1971c2" stroke-width="1.5"/>
+  <text x="14" y="212.31" font-size="15" font-weight="600" fill="#1864ab">复杂度：O(n log log n)</text>
+  <rect x="8" y="234.6" width="359" height="164.1" rx="8" fill="#f1f3f5" stroke="#adb5bd" stroke-width="1.5"/>
+  <text x="14" y="253.78199999999998" font-size="13" font-weight="400" font-family="monospace" fill="#212529">def primes(n):</text>
+  <text x="14" y="266.964" font-size="13" font-weight="400" font-family="monospace" fill="#212529">    sieve = [True] * (n + 1)</text>
+  <text x="14" y="280.146" font-size="13" font-weight="400" font-family="monospace" fill="#212529">    out = []</text>
+  <text x="14" y="293.32800000000003" font-size="13" font-weight="400" font-family="monospace" fill="#212529">    for p in range(2, n + 1):</text>
+  <text x="14" y="306.51000000000005" font-size="13" font-weight="400" font-family="monospace" fill="#212529">        if sieve[p]:</text>
+  <text x="14" y="319.69200000000006" font-size="13" font-weight="400" font-family="monospace" fill="#212529">            out.append(p)</text>
+  <text x="14" y="332.8740000000001" font-size="13" font-weight="400" font-family="monospace" fill="#212529">            for q in range(p*p, n+1, p):</text>
+  <text x="14" y="346.0560000000001" font-size="13" font-weight="400" font-family="monospace" fill="#212529">                sieve[q] = False</text>
+  <text x="14" y="359.2380000000001" font-size="13" font-weight="400" font-family="monospace" fill="#212529">    return out</text>
+  <rect x="8" y="410.7" width="359" height="45.800000000000004" rx="8" fill="#f1f3f5" stroke="#adb5bd" stroke-width="1.5"/>
+  <text x="14" y="429.882" font-size="13" font-weight="400" font-family="monospace" fill="#212529">primes(30)</text>
+  <text x="14" y="443.064" font-size="13" font-weight="400" font-family="monospace" fill="#212529">[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]</text>
+  <rect x="8" y="468.5" width="359" height="103" rx="8" fill="#e7f5ff" stroke="#1971c2" stroke-width="1.5"/>
+  <text x="14" y="488.696" font-size="14" font-weight="600" fill="#1864ab">备注</text>
+  <text x="14" y="502.89200000000005" font-size="14" font-weight="600" fill="#1864ab">⤳ 对应 · 「先开一个布尔表，True 表示「…」→「def</text>
+  <text x="14" y="517.0880000000001" font-size="14" font-weight="600" fill="#1864ab"> primes(n): s…」</text>
+  <text x="14" y="531.2840000000001" font-size="14" font-weight="600" fill="#1864ab">⤳ 「从小到大扫，命中素数就把它的倍数…」→「def pr</text>
+  <text x="14" y="545.4800000000001" font-size="14" font-weight="600" fill="#1864ab">imes(n): s…」</text>
+  <line x1="187.5" y1="316.65" x2="187.5" y2="433.59999999999997" stroke="#495057" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="171.5" y="366.125" width="32" height="16" fill="#ffffff" opacity="0.85"/>
+  <text x="187.5" y="378.125" font-size="12" text-anchor="middle" fill="#495057">运行</text>
+  <line x1="187.5" y1="206.85" x2="187.5" y2="316.65" stroke="#495057" stroke-width="1.5" marker-end="url(#arr)"/>
+</svg>

@@ -1,0 +1,31 @@
+<!-- plan=phone-lab/plan-s1-jev-roles.mjs board=brainstorm width=375 items=9 nodes=9 arrows=0 elapsedMs=1 warns=0 -->
+  
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="667" viewBox="0 0 375 667" font-family="system-ui, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#495057"/></marker></defs>
+  <rect x="8" y="8" width="359" height="40.6" rx="8" fill="transparent" stroke="transparent" stroke-width="1.5"/>
+  <text x="14" y="36.30800000000001" font-size="22" font-weight="700" fill="#1e1e1e">白板 MCP 还能做什么</text>
+  <rect x="8" y="60.6" width="174" height="31.5" rx="8" fill="#e7f5ff" stroke="#1971c2" stroke-width="1.5"/>
+  <text x="14" y="81.81" font-size="15" font-weight="600" fill="#1864ab">点子：插件市场发布</text>
+  <rect x="192" y="60.6" width="174" height="31.5" rx="8" fill="#e7f5ff" stroke="#1971c2" stroke-width="1.5"/>
+  <text x="198" y="81.81" font-size="15" font-weight="600" fill="#1864ab">点子：手机端排版</text>
+  <rect x="8" y="104.1" width="174" height="51" rx="8" fill="#e7f5ff" stroke="#1971c2" stroke-width="1.5"/>
+  <text x="14" y="125.31" font-size="15" font-weight="600" fill="#1864ab">点子：夜间日报 routi</text>
+  <text x="14" y="140.52" font-size="15" font-weight="600" fill="#1864ab">ne</text>
+  <rect x="192" y="104.1" width="174" height="51" rx="8" fill="#e7f5ff" stroke="#1971c2" stroke-width="1.5"/>
+  <text x="198" y="135.06" font-size="15" font-weight="600" fill="#1864ab">点子：双人字体流水线</text>
+  <rect x="8" y="167.1" width="174" height="51" rx="8" fill="#e7f5ff" stroke="#1971c2" stroke-width="1.5"/>
+  <text x="14" y="198.06" font-size="15" font-weight="600" fill="#1864ab">点子：hooks 拦忙时</text>
+  <rect x="192" y="167.1" width="174" height="51" rx="8" fill="#e7f5ff" stroke="#1971c2" stroke-width="1.5"/>
+  <text x="198" y="188.31" font-size="15" font-weight="600" fill="#1864ab">点子：让模型自己画流</text>
+  <text x="198" y="203.52" font-size="15" font-weight="600" fill="#1864ab">程图</text>
+  <rect x="8" y="230.1" width="359" height="28.900000000000002" rx="8" fill="#e7f5ff" stroke="#1971c2" stroke-width="1.5"/>
+  <text x="14" y="249.28199999999998" font-size="13" font-weight="600" fill="#1864ab">本周就做：排版 + 日报</text>
+  <rect x="8" y="271" width="359" height="121.2" rx="8" fill="#e7f5ff" stroke="#1971c2" stroke-width="1.5"/>
+  <text x="14" y="291.196" font-size="14" font-weight="600" fill="#1864ab">备注</text>
+  <text x="14" y="305.39200000000005" font-size="14" font-weight="600" fill="#1864ab">· 优先级先看依赖：MCP 稳定 &gt; 发布 &gt; 花活</text>
+  <text x="14" y="319.5880000000001" font-size="14" font-weight="600" fill="#1864ab">· 每个点子都要能 10 分钟 demo</text>
+  <text x="14" y="333.7840000000001" font-size="14" font-weight="600" fill="#1864ab">⤳ 「点子：手机端排版」→「本周就做：排版 + 日报」</text>
+  <text x="14" y="347.98000000000013" font-size="14" font-weight="600" fill="#1864ab">⤳ 「点子：夜间日报 routine」→「本周就做：排版 +</text>
+  <text x="14" y="362.17600000000016" font-size="14" font-weight="600" fill="#1864ab"> 日报」</text>
+</svg>

@@ -1,0 +1,86 @@
+# phone-lab 共用记录文件（验收项 5 交付物之一：原样提交，不整理、不改写）
+# 协议见 phone-lab/README.md。每条记录一次 >> 追加：
+#   [<UTC时间>] S<编号> <方案名> <finding|reply|result> #<自增序号>
+# 正文最多 8 行；写发现不写打算；借用写 borrowed S<a>#<b>: …
+# ---------------- 以下由各会话追加 ----------------
+[2026-12-16T01:10:00Z] S1 jev-roles finding #1
+基线诊断：桩版一列撑满 warns=1/8/11，全是箭头穿框。根因：截图检查器画
+中心到中心的直线，任何跨越中间节点的箭头必穿框——保留箭头的唯一办法是
+让 from/to 在最终落位中相邻且同向，其余箭头降级为文字注解。这适用于所有方案。
+[2026-12-16T01:10:00Z] S1 jev-roles finding #2
+S1 规则集已定稿并验证：title 置顶 / concept 通栏 / step 序号列 /
+peer 两列网格 / code+output 通栏等宽（高度实算）/ aside 与箭头注解沉底
+合成带框「备注」横条；箭头只保留「正向+相邻+不穿框」。三块白板 375px
+warns 全部归零（article 0 / code 0 / brainstorm 0）。
+Jev 走 @typesafe-ai/sdk systemOne 一次问全板（choice 角色+score 重要性，
+按白板 hash 缓存）；本机无 TYPESAFE_API_KEY，验证用的是确定性 mock，
+真实 Jev 待 key 复测。mock 启发式：点子xN→peer、箭头出度>0→step、
+汇聚盒→output、复杂度/注意→aside。
+[2026-12-16T01:25:00Z] S2 jev-template finding #1
+四模板集定稿：flow（盒子按箭头链拓扑排序+①②③编号）、document（段落流+
+步骤交错）、grid（≥4 个「点子」盒两列网格）、reading（步骤卡去「第N步」
+前缀统一编号 1.2.3. + code/output 紧邻）。Jev 一次 systemOne 出 choice 选
+模板（按白板 hash 缓存）；本机无 key，mock 启发式选对三块板：
+article→flow、code-walkthrough→reading、brainstorm→grid。
+[2026-12-16T01:25:00Z] S2 jev-template finding #2
+三白板 375px 验证 warns 全部归零（0/0/0）。borrowed S1#1：箭头保留条件
+（正向+相邻+不穿框，其余 ↩/⤳ 进带框备注横条）直接复用了 S1 的判定函数
+思路，S2 的增量在「先选模板再排版」——同一个分组器喂给四套渲染器。
+与 S1 差异：S1 按每块角色逐条排版，S2 先看整板形状选骨架；对
+brainstorm 这种纯并列板两者殊途同归（都两列网格）。真实 Jev 待 key 复测。
+[2026-12-16T01:40:00Z] S3 reading-page finding #1
+设计定稿：阅读页不画任何箭头——连线在手机上既难点画又必穿框（borrowed
+S1#1 的中心连线洞察），全部转成目标卡片上的「⤳ label · 来自「源块」」
+批注行，warns 结构性归零，不是靠调位置碰运气。卡片规则：title 卡、
+步骤卡左边条+统一编号、box 强调卡、code 等宽卡、便签沉底「备注」卡。
+阅读页证明：scratch/s3/build-page.mjs 直接调本方案 run() 内联生成
+单文件 HTML（375px、无外部依赖、含三块白板）。
+[2026-12-16T01:40:00Z] S3 reading-page finding #2
+三白板 375px 验证 warns=0/0/0；步骤编号「1. 先开一个布尔表…」在阅读页
+HTML 里抽查通过。坑：夹具文本用全角冒号「第一步：」，剥前缀的正则必须
+连[：:，,、.]一起吃掉，否则残留「1. ：…」。别的会话若做步骤解析直接
+拿这个正则（/^\s*第[一二三四五六七八九十\d]+步[：:，,、.]?\s*/）。
+局限：阅读页是纯组件，手机上不能再编辑画布，适合「发布态」阅读。
+[2026-12-16T01:55:00Z] S4 llm-order finding #1
+设计定稿：块压缩成一行（id+type+前40字）发给 OpenAI 兼容模型，要求只回
+{"order":[...],"groups":[[...]]}（order=手机阅读顺序，groups=应视觉紧邻的组，
+如讲解文字与对应代码）；temperature 0.2；回复用「首个{到末个}」抠 JSON
+（extractJson 已单测：能从前言后语里取出对象）。key 链与 api/chat.ts 一致：
+CHAT_MODEL_API_KEY→LLM_API_KEY→OPENAI_API_KEY→DEEPSEEK_API_KEY→KIMI_API_KEY，
+baseURL 默认 deepseek。几何与箭头降级全部本地做，模型只管顺序。
+[2026-12-16T01:55:00Z] S4 llm-order finding #2
+本机无模型 key，验证走确定性回退（标题→步骤→正文→盒→代码→输出→便签，
+同优先级保文档序）：三白板 warns=0/0/0，回退时会打 warn 日志「模型不可用」。
+启发式对 article-flow 给出 h1,intro,pts,b1,b2,b3——盒子链保持文档序恰好
+也是箭头正向相邻，a1/a2 得以保留为真箭头。borrowed S1#1：箭头保留三条件
+原样复用。真实模型待 key 复测；风险点：模型可能给漏 id（已兜底补尾）或
+幻觉 id（已过滤+补尾）。和 S2 的差别：S2 选「整板骨架」，S4 定「逐块顺序」。
+[2026-12-16T02:05:00Z] S5 rules-baseline finding #1
+设计思路：零模型、零网络、零依赖（连 node 内置模块都不用），规则参数全部
+暴露在 PLAN={margin,gap,colGap,pad,lineHeight,minBlockH,peerCols,
+peerThreshold,font}。规则集：文本实算（CJK=字号/拉丁0.56/等宽0.62，行高1.3，
+minH 34）；标题置顶其余严格文档序；note 沉底带框「备注」横条；「点子」盒
+≥4 两列网格；链盒①②③编号（出度>0）、第N步文本改 1.2.3.；箭头三态
+（正向+相邻+不穿框才保留，回环↩、前向不相邻⤳，全进横条）。borrowed S1#1
+（穿框判定）、S3#2（步骤正则吃全角冒号）。
+[2026-12-16T02:05:00Z] S5 rules-baseline finding #2
+三白板 375px 验证 warns=0/0/0，首跑通过。article-flow 保留了 a1/a2 真箭头
+（文档序恰好是链序）；code-walkthrough 0 箭头保留——文档序把 7 行代码块
+排在三条讲解之前，c1→o1 不再相邻被降级为 ⤳ 注解。这正是基线的价值：
+暴露「纯文档序对代码讲解板不友好」，说明智能排序（S2/S4）的必要性。
+代价恒为 0、结果可复现；局限：不会按语义重排，只认类型和文档序。
+[2026-12-16T02:06:00Z] S0 coordinator summary #1
+五方案对比（三块测试白板 375px，warns 全部 0/0/0）：
+S1 Jev定角色：每块2题（choice+score），角色规则排版，最精细，调用最多
+（2N 题/板）；真实 Jev 待 key 复测（现 mock 启发式）。
+S2 Jev选模板：每板1题选整板骨架（flow/document/grid/reading），四套渲染器，
+结构自适应强、调用最省（1 题/板）；真实 Jev 待 key 复测（现 mock 启发式）。
+S3 阅读页：组件路线，箭头全转卡片批注、结构上不可能穿框，手机最好读，
+但不能再编辑画布，适合发布态。
+S4 模型定序：LLM 定逐块顺序+紧邻组，本地只做几何；key-ready，本机验证走
+启发式回退；对代码讲解板阅读顺序最合理。
+S5 纯规则基线：零依赖零成本恒稳定，但对「代码先于讲解」的板阅读顺序保守。
+推荐：正式方案用 S2（一次调用换整板骨架，成本/效果平衡最佳），S5 作无 key
+场景的默认兜底；S3 作为发布态阅读页组件叠加；S1/S4 待真实 key 到位后
+复测再定是否替换。五方案共性（borrowed 全网）：箭头保留三条件 + 带框备注
+横条 + 文本高度实算 + 步骤前缀正则吃全角冒号。
