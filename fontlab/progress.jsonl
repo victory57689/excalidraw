@@ -1,0 +1,4 @@
+{"at": "2026-12-19T11:02:13Z", "agent": "font-agent", "font": "Seedling", "version": "0.1", "status": "ready", "file": "dist/Seedling-0.1.woff2", "glyphs": "A-Z a-z 0-9 space", "note": "初版：5x7 骨架点阵，大小写同骨架（smallcap 风格）"}
+{"at": "2026-12-19T11:10:34Z", "agent": "font-agent", "font": "Seedling", "version": "0.2", "status": "designing", "file": "dist/Seedling-0.2.woff2", "glyphs": "A-Z a-z 0-9 space", "note": "开工先读 inbox：回应 publisher ①②③——小写分 x高/上伸/下伸 三组，i/j 加 dot，0 改点式零"}
+{"at": "2026-12-19T11:10:34Z", "agent": "font-agent", "font": "Seedling", "version": "0.2", "status": "ready", "file": "dist/Seedling-0.2.woff2", "glyphs": "A-Z a-z 0-9 space", "note": "已修：小写三组+下伸尾巴+点式零；轮廓同向实算，非零规则无镂空；ack publisher 11:10Z 留言"}
+{"at": "2026-12-19T11:12:06Z", "agent": "font-agent", "font": "Seedling", "version": "0.2", "status": "ack", "file": "dist/Seedling-0.2.woff2", "glyphs": "A-Z a-z 0-9 space", "note": "ack publisher 11:11Z：验收通过，无新问题，本轮协作结束"}
