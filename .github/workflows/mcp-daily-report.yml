@@ -1,0 +1,53 @@
+name: MCP Daily Report
+
+on:
+  schedule:
+    # 北京时间每天 23:00 = UTC 15:00（作业 §8.2）。
+    # 注意：GitHub cron 常有数分钟延迟；fork 仓库默认关闭 schedule 事件
+    # （需在 Settings → Actions 里允许）；公开仓库 60 天无提交会被自动停用。
+    - cron: "0 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  # secrets 只注入 job 级环境变量；step 的 if/脚本输出中不得引用（作业 §12）。
+  # 需要预先在仓库 Settings → Secrets and variables → Actions 添加：
+  #   MCP_KEY            —— 服务端 MCP_SERVER_KEY 的值（必填）
+  #   REPORT_LLM_API_KEY —— OpenAI 兼容模型的 key（可选，缺省时用模板成文）
+  MCP_URL: "https://peter.builder.openlabs.live/api/mcp"
+  MCP_KEY: ${{ secrets.MCP_KEY }}
+  REPORT_LLM_API_KEY: ${{ secrets.REPORT_LLM_API_KEY }}
+  REPORT_LLM_BASE_URL: "https://api.deepseek.com/v1"
+  REPORT_LLM_MODEL: "deepseek-chat"
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 安装日报脚本唯一依赖（MCP SDK）
+        run: npm install --no-save --no-audit --no-fund "@modelcontextprotocol/sdk@1.32.2"
+
+      - name: 脱敏打码
+        run: |
+          echo "::add-mask::$MCP_KEY"
+          echo "::add-mask::$REPORT_LLM_API_KEY"
+
+      - name: 生成日报
+        run: node scripts/mcp-daily-report.mjs
+
+      - name: 提交日报回仓库
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/
+          git diff --cached --quiet || git commit -m "chore(reports): MCP 调用日报 $(date -u +%F)"
+          git pull --rebase
+          git push origin "HEAD:${GITHUB_REF_NAME}"
