@@ -100,14 +100,15 @@ const handleUpload = async (req: Req, res: Res, token: string) => {
       .json({ error: "invalid_token", message: "缺少上传令牌" });
   }
   const redis = getRedis();
-  const raw = await redis.get<string>(uploadTokenKey(token));
+  // Upstash SDK 会自动 JSON 反序列化：mcp.ts 存的已是对象，兼容字符串形态
+  const raw = await redis.get<FontRecord | string>(uploadTokenKey(token));
   if (!raw) {
     return res.status(403).json({
       error: "invalid_token",
       message: "令牌不存在或已过期（10 分钟有效、只能用一次）",
     });
   }
-  const record = JSON.parse(raw) as FontRecord;
+  const record = typeof raw === "string" ? (JSON.parse(raw) as FontRecord) : raw;
 
   const buf = await readBody(req);
   if (!buf.byteLength) {
