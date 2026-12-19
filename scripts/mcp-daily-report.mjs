@@ -33,15 +33,39 @@ const beijingDate = () =>
     dateStyle: "short",
   }).format(new Date());
 
-const transport = new StreamableHTTPClientTransport(new URL(MCP_URL), {
-  requestInit: { headers: { Authorization: `Bearer ${MCP_KEY}` } },
-});
-const client = new Client({ name: "mcp-daily-report", version: "1.0.0" });
-await client.connect(transport);
-const raw = await client.callTool({ name: "runs_recent", arguments: {} });
-await client.close();
+// 异常兜底：国际链路抖动时重试，每次重试重建连接，避免半开状态复用
+const withRetry = async (label, fn, attempts = 3) => {
+  let last;
+  for (let i = 1; i <= attempts; i++) {
+    try {
+      return await fn();
+    } catch (error) {
+      last = error;
+      console.warn(`${label} 第 ${i}/${attempts} 次失败: ${error?.message ?? error}`);
+      if (i < attempts) {
+        await new Promise((resolve) => setTimeout(resolve, 3000 * i));
+      }
+    }
+  }
+  throw last;
+};
 
-const calls = JSON.parse(raw.content[0].text).calls ?? [];
+const fetchCalls = () =>
+  withRetry("runs_recent", async () => {
+    const transport = new StreamableHTTPClientTransport(new URL(MCP_URL), {
+      requestInit: { headers: { Authorization: `Bearer ${MCP_KEY}` } },
+    });
+    const client = new Client({ name: "mcp-daily-report", version: "1.0.0" });
+    try {
+      await client.connect(transport);
+      const res = await client.callTool({ name: "runs_recent", arguments: {} });
+      return JSON.parse(res.content[0].text).calls ?? [];
+    } finally {
+      await client.close().catch(() => undefined);
+    }
+  });
+
+const calls = await fetchCalls();
 const total = calls.length;
 
 const groupBy = (key) => {
