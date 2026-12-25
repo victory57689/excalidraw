@@ -30,6 +30,7 @@ loadEnvFile(path.join(ROOT, ".env.local"));
 const MCP_KEY = process.env.MCP_SERVER_KEY ?? process.env.MCP_KEY ?? process.env.BOARD_KEY;
 if (!MCP_KEY) throw new Error("缺少 MCP 密钥（MCP_SERVER_KEY / BOARD_KEY）");
 const MCP_URL = process.env.MCP_URL ?? `${PRODUCTION}/api/mcp`;
+const ORIGIN = new URL(MCP_URL).origin; // 上传与校验跟随 MCP 入口（本地联调走 harness）
 
 const { Client } = await import("@modelcontextprotocol/sdk/client/index.js");
 const { StreamableHTTPClientTransport } = await import("@modelcontextprotocol/sdk/client/streamableHttp.js");
@@ -107,7 +108,7 @@ for (const { font, entry } of actions) {
     console.log(`${font} ${entry.version} 服务端已有同版本记录，跳过上传。`);
     continue;
   }
-  const uploadUrl = new URL(pub.uploadUrl, PRODUCTION);
+  const uploadUrl = new URL(pub.uploadUrl, ORIGIN);
   const body = readFileSync(localFile);
   const put = await fetch(uploadUrl, {
     method: "PUT",
@@ -120,7 +121,7 @@ for (const { font, entry } of actions) {
   }
   const fileUrl = new URL(
     `/api/fonts?code=${pub.code}&version=${encodeURIComponent(entry.version)}`,
-    PRODUCTION,
+    ORIGIN,
   );
   const check = await fetch(fileUrl);
   const head = Buffer.from(await check.arrayBuffer()).subarray(0, 4).toString("latin1");

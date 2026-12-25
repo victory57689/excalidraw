@@ -58,7 +58,7 @@
 - 产物：`reports/2026-12-19.md` 已提交入库（bot 提交 `064d2955` / `1cdf4c35`）；统计全部代码计算，模型只成文，prompt 注明忽略宿主机 host 数据；secrets 只进 job env 并 `::add-mask::` 打码
 - 触发器：`workflow_dispatch` + `schedule "0 15 * * *"`（UTC，北京 23:00）；`runs_recent` 失败三次重试；脚本容错：模型不可用时回退模板成文、无变更跳过提交
 
-## 验收 7：两个 agent 合作一款字体 ✅（白板渲染延后）
+## 验收 7：两个 agent 合作一款字体 ✅
 
 - **字体**：Seedling（原创 5×7 骨架点阵，A-Z a-z 0-9 space），fontTools 生成 TTF/WOFF2；格子矩形内部不相交、轮廓同向，非零环绕规则下无镂空（`fontlab/src/build_font.py`）
 - **协作约定**：`fontlab/AGENTS.md`——只追加、三态 designing/ready/ack、发出去的版本文件永不覆盖、时间一律 `date -u`；双通道：`progress.jsonl`（字体 agent）+ `inbox.md`（发布 agent，字体 agent 开工先读）
@@ -66,7 +66,7 @@
 - **幂等（第三次运行零动作）**：发布 agent 第 3 次运行输出「Seedling 0.2 已上线（编号 1001），跳过。没有新版本需要发布（重复运行结果一样）」，零上传零留言；双版本 `GET /api/fonts?code=1001&version=0.1|0.2` 均可下载且魔数 wOF2（旧版本文件未被覆盖）
 - **上传通道**：`font_publish` 签发 10 分钟一次性令牌 → `curl --data-binary` PUT `/api/fonts`（服务端校验 wOF2/wOFF/OTTO/TTF 魔数、1MB 上限、令牌一次性）→ 字体文件不进工具参数
 - **服务证据**：`font_list` 返回 code=1001 / version=0.2 / fileUrl 就绪；`progress.jsonl` 4 条记录（ready→designing→ready→ack，三态齐全），`inbox.md` 两条留言链
-- 白板 FontFace 渲染截图：未做（不改动已验收前端代码），列入延后项
+- **白板渲染验证（FontFace）✅**：`feature/font-board-verify` 分支新增独立组件 `BoardFontLoader`（不改动已验收代码）——FontFace 加载 `/api/fonts?code=1001&version=…`，`FONT_FAMILY['"1001"']=1001` 注册，`fonts` 板测试文字以 `fontFamily=1001` 渲染；发布记录从 0.1 升到 **同编号 1001** 的 0.2 后，白板已有文字自动重绘为新版（小写 x 高/下伸、i·j 点、点式零），两张对比截图：`media/f_mcp_f34d…e9a57.png`（v0.1：小写同大写、0/O 不分）vs `media/f_mcp_8f39…e96bf.png`（v0.2：编号不变、旧字自动更新）。期间修复两处真实问题：元素需自带 width/height（updateScene 不重算文字尺寸）；FontFace 族名须用裸名 `1001`（FONT_FAMILY 键才是带引号的 `"1001"`）
 
 ---
 
@@ -78,7 +78,7 @@
 | 2 | 安装证明（board_read 三客户端截图，含同学一张） | ⏸ Kimi 已通；Claude/Codex/同学截图延后 |
 | 3 | 手机排版报告（方案 + 截图对照 + 推荐 + notes.txt 原样） | ✅ `phone-lab/` |
 | 4 | routine 证明（Actions 运行链接 + 日报提交） | ✅ runs/50454261299 + `reports/2026-12-19.md` |
-| 5 | 字体记录（progress.jsonl / inbox.md / 生成脚本 / 截图） | ✅ `fontlab/`（白板渲染截图延后） |
+| 5 | 字体记录（progress.jsonl / inbox.md / 生成脚本 / 截图） | ✅ `fontlab/` + 白板渲染对比截图（编号 1001） |
 | 6 | 任务记录（题目、改动、验证方式、AGENTS.md 规则） | ✅ 见本仓库提交记录与本文档各节验证描述 |
 
 ## 延后项汇总
@@ -86,7 +86,7 @@
 1. Claude Code / Codex 客户端连通截图（本机无 CLI，需各自环境实机验证；插件市场与配置已就绪）
 2. 同学本机 board_read 截图
 3. 客户端 PreToolUse hook 实机验证（需 Claude Code）
-4. 字体白板渲染（FontFace 注册 + 白板写一行字截图；需新增前端代码，当前不改动已验收前端）
+4. ~~字体白板渲染（FontFace 注册 + 白板写一行字截图）~~ ✅ 已完成（feature/font-board-verify 分支）
 5. S1/S2 真实 Jev 复测（待 `TYPESAFE_API_KEY`）
 6. Actions cron 首次定时触发复核（北京时间今晚 23:00 后）
 

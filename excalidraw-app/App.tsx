@@ -112,6 +112,7 @@ import {
   BoardChatPanel,
   BoardChatToggleButton,
 } from "./components/BoardChatPanel";
+import { BoardFontLoader } from "./components/BoardFontLoader";
 import { VsCodePanel, VsCodeToggleButton } from "./components/VsCodePanel";
 import { VsCodeToolbarButton } from "./components/VsCodeToolbarButton";
 
@@ -1123,6 +1124,7 @@ const ExcalidrawWrapper = () => {
           excalidrawAPI={excalidrawAPI}
           isSceneReady={isSceneReady}
         />
+        <BoardFontLoader excalidrawAPI={excalidrawAPI} />
         {excalidrawAPI && <AIComponents excalidrawAPI={excalidrawAPI} />}
 
         <TTDDialogTrigger />
