@@ -66,7 +66,7 @@
 - **幂等（第三次运行零动作）**：发布 agent 第 3 次运行输出「Seedling 0.2 已上线（编号 1001），跳过。没有新版本需要发布（重复运行结果一样）」，零上传零留言；双版本 `GET /api/fonts?code=1001&version=0.1|0.2` 均可下载且魔数 wOF2（旧版本文件未被覆盖）
 - **上传通道**：`font_publish` 签发 10 分钟一次性令牌 → `curl --data-binary` PUT `/api/fonts`（服务端校验 wOF2/wOFF/OTTO/TTF 魔数、1MB 上限、令牌一次性）→ 字体文件不进工具参数
 - **服务证据**：`font_list` 返回 code=1001 / version=0.2 / fileUrl 就绪；`progress.jsonl` 4 条记录（ready→designing→ready→ack，三态齐全），`inbox.md` 两条留言链
-- **白板渲染验证（FontFace）✅**：`feature/font-board-verify` 分支新增独立组件 `BoardFontLoader`（不改动已验收代码）——FontFace 加载 `/api/fonts?code=1001&version=…`，`FONT_FAMILY['"1001"']=1001` 注册，`fonts` 板测试文字以 `fontFamily=1001` 渲染；发布记录从 0.1 升到 **同编号 1001** 的 0.2 后，白板已有文字自动重绘为新版（小写 x 高/下伸、i·j 点、点式零），两张对比截图：`media/f_mcp_f34d…e9a57.png`（v0.1：小写同大写、0/O 不分）vs `media/f_mcp_8f39…e96bf.png`（v0.2：编号不变、旧字自动更新）。期间修复两处真实问题：元素需自带 width/height（updateScene 不重算文字尺寸）；FontFace 族名须用裸名 `1001`（FONT_FAMILY 键才是带引号的 `"1001"`）
+- **白板渲染验证（FontFace）✅**：`feature/font-board-verify` 分支新增独立组件 `BoardFontLoader`（不改动已验收代码）——FontFace 加载 `/api/fonts?code=1001&version=…`，`FONT_FAMILY['"1001"']=1001` 注册，`fonts` 板测试文字以 `fontFamily=1001` 渲染；发布记录从 0.1 升到 **同编号 1001** 的 0.2 后，白板已有文字自动重绘为新版（小写 x 高/下伸、i·j 点、点式零），两张对比截图：`fontlab/shots/seedling-board-v0.1.png`（v0.1：小写同大写、0/O 不分）vs `fontlab/shots/seedling-board-v0.2.png`（v0.2：编号不变、旧字自动更新）。期间修复两处真实问题：元素需自带 width/height（updateScene 不重算文字尺寸）；FontFace 族名须用裸名 `1001`（FONT_FAMILY 键才是带引号的 `"1001"`）
 
 ---
 
